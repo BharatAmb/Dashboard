@@ -3,7 +3,7 @@ import Header from './components/Header';
 import MainContent from './components/MainContent';
 import ProfileView from './components/ProfileView';
 import RightStrip from './components/RightStrip';
-import Sidebar from './components/sidebar';
+import { Sidebar } from './components/sidebar';
 
 function App() {
   // State to track which user is clicked (will pass down to components later)
@@ -11,7 +11,7 @@ function App() {
 
   return (
     <div
-    className="h-screen w-screen p-5 flex items-center justify-center bg-[#eaf5f5]"
+    className="h-screen w-screen  flex items-center justify-center bg-[#eaf5f5]"
     style={{
       backgroundImage: `
         radial-gradient(circle at 15% 50%, rgba(162,224,224,0.4), transparent 40%),
@@ -33,7 +33,7 @@ function App() {
           </div>
         </div>
 
-        <RightStrip />
+        {/* <RightStrip /> */}
 
       </div>
     </div>
