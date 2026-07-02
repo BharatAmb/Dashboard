@@ -1,0 +1,11 @@
+export const contactsData = [
+    { id: 1, name: "Andre Allison", email: "andre-allison@allison.hn", avatar: "https://i.pravatar.cc/150?u=andre", title: "Investor Implementation Analyst, Harvey Inc", mobile: "303-570-0941", home: "543-769-0002", message: "@andreallison", address: "866 Romrog Way, Curtis, 69025, Nebraska", notes: "Nulla vitae elit libero, a pharetra augue." },
+    { id: 2, name: "Allion Murphy", email: "allion-murphy@aool.com", avatar: "https://i.pravatar.cc/150?u=allion", title: "Social Media Manager, Voot and Voxy Inc.", mobile: "212-692-6590", home: "212-692-6591", message: "@allionmurphy", address: "22 Broadway, New York, NY 10004", notes: "Loves design systems." },
+    { id: 3, name: "Ann Skinner", email: "ann-skinner@shotmail.com", color: "bg-[#f08b33]", title: "Product Designer", mobile: "415-555-0132", home: "415-555-0133", message: "@annskinner" },
+    { id: 4, name: "Brandon Leonard", email: "brandon-leonard@aahoo.com", color: "bg-[#2cbca3]", title: "Engineering Lead, Aahoo", mobile: "646-555-0189", home: "646-555-0190", message: "@brandonleo" },
+    { id: 5, name: "Boris Ramirez", email: "boris-ramiraz@aahoo.com", avatar: "https://i.pravatar.cc/150?u=boris", title: "Data Analyst", mobile: "917-555-0121", home: "917-555-0122", message: "@borisr" },
+    { id: 6, name: "Carmen Erickson", email: "carmen-erickson@aool.com", avatar: "https://i.pravatar.cc/150?u=carmen", title: "Marketing Director", mobile: "718-555-0155", home: "718-555-0156", message: "@carmene" },
+    { id: 7, name: "Carroll Hunt", email: "carroll-hunt@hunt.hn", avatar: "https://i.pravatar.cc/150?u=carroll", title: "Sales Lead", mobile: "305-555-0198", home: "305-555-0199", message: "@carrollh" },
+    { id: 8, name: "Ellen Boone", email: "ellen-boone@amail.com", color: "bg-[#4585f4]", title: "Software Engineer", mobile: "202-555-0143", home: "202-555-0144", message: "@ellenb" },
+    { id: 9, name: "Elbert Elliott", email: "elbert-elliott@liive.com", avatar: "https://i.pravatar.cc/150?u=elbert", title: "Support Manager", mobile: "213-555-0167", home: "213-555-0168", message: "@elberte" },
+  ];

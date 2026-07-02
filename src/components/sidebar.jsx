@@ -16,15 +16,20 @@ import {
   LayoutTemplate,
   Grip,
 } from "lucide-react";
+import { useTheme } from "./Theme";
 
 const navSections = [
   {
     title: "Dashboards",
     items: [
-      { icon: ShoppingBag, label: "E-Commerce", isPill: true },
+      { icon: ShoppingBag, label: "E-Commerce",  },
       { icon: Contact, label: "CRM" },
       { icon: Globe, label: "Analytics" },
-      { icon: LayoutTemplate, label: "Project Management", rotateIcon: true },
+      {
+        icon: LayoutTemplate,
+        label: "Project Management",
+        rotateIcon: true,
+      },
       { icon: AtSign, label: "Email Marketing" },
     ],
   },
@@ -49,43 +54,75 @@ const navSections = [
   },
 ];
 
-export function Sidebar() {
-  const [isOpen, setIsOpen] = useState(true);
+export default function Sidebar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const { theme } = useTheme();
 
   return (
-    <div className="relative w-20 shrink-0 h-full z-50">
+    <div className="relative w-12  shrink-0 h-full z-50">
       <motion.aside
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}
-        animate={{ width: isOpen ? "16.5rem" : "5rem" }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-        
-        className="absolute top-0 left-0 h-full bg-white/30 backdrop-blur-xl border border-white/40 flex flex-col whitespace-nowrap shadow-[8px_0_32px_rgba(0,0,0,0.03)] rounded-2xl overflow-hidden"
+        animate={{
+          width: isOpen ? "11.5rem" : "3rem",
+          backdropFilter: isOpen ? "blur(80px)" : "blur(0px)",
+        }}
+        transition={{
+          width: {
+            type: "spring",
+            stiffness: 320,
+            damping: 32,
+          },
+          backdropFilter: {
+            duration: 0.2,
+          },
+        }}
+        className={`
+          absolute top-0 left-0
+          h-full overflow-hidden whitespace-nowrap
+          flex flex-col
+          backdrop-blur-2xl
+          border-r border-white/20 dark:border-white/10
+          shadow-[12px_0_40px_rgba(0,0,0,.08)]
+          ${
+            theme === "dark"
+  ? "bg-[#021843]/35"
+  : "bg-[#edf7f7]"
+          }
+          `}
       >
-        {/* Brand */}
-        <div className="flex items-center gap-3 px-5 pt-6 pb-8">
-          <Grip className="h-6 w-6 shrink-0 text-emerald-600" strokeWidth={2.5} />
+        <div className="flex items-center gap-3 pl-3 pt-6 pb-8">
+          <Grip
+            className="h-5 w-5 shrink-0 text-emerald-500"
+            strokeWidth={2.5}
+          />
+
           <motion.span
             animate={{ opacity: isOpen ? 1 : 0 }}
             transition={{ duration: 0.15 }}
-            className="text-xl font-bold bg-gradient-to-r from-sky-700 via-teal-600 to-emerald-600 bg-clip-text text-transparent"
+            className="text-[14px] font-bold bg-linear-to-r from-sky-800 via-teal-500 to-emerald-500 bg-clip-text text-transparent"
           >
             Linear Admin
           </motion.span>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 pb-6 space-y-6">
+        <nav className="flex-1 overflow-y-auto  pb-4 space-y-6">
           {navSections.map((section) => (
             <div key={section.title}>
               <motion.p
-                animate={{ opacity: isOpen ? 1 : 0 }}
+                animate={{
+                  opacity: isOpen ? 1 : 0,
+                  height: isOpen ? "auto" : 0,
+                }}
                 transition={{ duration: 0.15 }}
-                className="px-4 mb-2 text-xs font-medium uppercase tracking-wider text-slate-400"
+                className={`mb-2 px-4 text-[8px] font-medium uppercase tracking-wider text-slate-400`}
+               
               >
                 {section.title}
               </motion.p>
 
-              <ul className="space-y-1">
+              <ul className="space-y-1 pl-4">
                 {section.items.map((item) => {
                   const Icon = item.icon;
 
@@ -94,38 +131,58 @@ export function Sidebar() {
                       <a
                         href="#"
                         className={[
-                          "group flex items-center gap-3 px-4 py-2.5 rounded-full transition-colors",
+                          "group flex items-center rounded-full transition-all duration-200",
+
+                          isOpen
+                            ? "gap-3 px-4 py-2 justify-start"
+                            : "justify-center w-10 h-10 mx-auto",
+
                           item.isPill
-                            ? "bg-white shadow-[0_4px_20px_rgba(0,0,0,0.06)] text-slate-800"
+                            ? theme === "dark"
+                              ? "bg-[#00407A] text-white shadow-[0_4px_20px_rgba(0,0,0,0.3)]"
+                              : "bg-white text-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
                             : item.isTeal
-                            ? "text-teal-500"
-                            : "text-slate-700 hover:bg-white/50",
+                              ? "text-teal-500"
+                              : theme === "dark"
+                                ? "text-slate-300 hover:bg-white/5"
+                                : "text-slate-700 hover:bg-white/50",
                         ].join(" ")}
                       >
                         <Icon
-                          className={[
-                            "h-5 w-5 shrink-0",
-                            item.rotateIcon ? "rotate-90" : "",
-                          ].join(" ")}
-                          strokeWidth={1.75}
+                          className={`h-4 w-4 shrink-0 ${theme === "dark" ? "text-slate-200" : "text-[#1d4268]"
+                            } ${item.rotateIcon ? "rotate-90" : ""}`}
+
                         />
 
-                        <motion.span
-                          animate={{ opacity: isOpen ? 1 : 0 }}
-                          transition={{ duration: 0.15 }}
-                          className="flex-1 text-[15px] font-medium"
-                        >
-                          {item.label}
-                        </motion.span>
+<motion.span
+  animate={{
+    opacity: isOpen ? 1 : 0,
+    x: isOpen ? 0 : -8,
+    width: isOpen ? "auto" : 0,
+  }}
+  transition={{ duration: 0.12 }}
+  className={`flex-1 overflow-hidden text-[12px] font-medium ${
+    theme === "dark"
+      ? "text-slate-200"
+      : "text-[#1d4268]"
+  }`}
+>
+  {item.label}
+</motion.span>
 
                         {item.hasArrow && (
-                          <motion.span
-                            animate={{ opacity: isOpen ? 1 : 0 }}
-                            transition={{ duration: 0.15 }}
-                          >
-                            <ChevronRight className="h-4 w-4 text-slate-400" />
-                          </motion.span>
-                        )}
+  <motion.span
+    animate={{
+      opacity: isOpen ? 1 : 0,
+      x: isOpen ? 0 : -8,
+      width: isOpen ? "auto" : 0,
+    }}
+    transition={{ duration: 0.12 }}
+    className="overflow-hidden"
+  >
+    <ChevronRight className="h-4 w-4 text-slate-400" />
+  </motion.span>
+)}
                       </a>
                     </li>
                   );
